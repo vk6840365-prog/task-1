@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexaFlow — Build What's Next</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #050810;
+      --surface: #0d1120;
+      --accent: #00e5ff;
+      --accent2: #7b5ea7;
+      --text: #f0f4ff;
+      --muted: #8892aa;
+      --card-bg: rgba(255,255,255,0.04);
+      --border: rgba(255,255,255,0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NOISE OVERLAY ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5%;
+      backdrop-filter: blur(20px);
+      background: rgba(5,8,16,0.7);
+      border-bottom: 1px solid var(--border);
+      animation: slideDown .6s ease both;
+    }
+
+    @keyframes slideDown { from { opacity:0; transform:translateY(-20px); } to { opacity:1; transform:translateY(0); } }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 500;
+      letter-spacing: .04em;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--accent);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      text-align: center;
+      padding: 8rem 5% 5rem;
+      overflow: hidden;
+    }
+
+    /* Radial glow blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(90px);
+      opacity: 0.35;
+      animation: drift 8s ease-in-out infinite alternate;
+    }
+    .blob-1 { width: 500px; height: 500px; background: #00e5ff33; top: -120px; left: -100px; }
+    .blob-2 { width: 400px; height: 400px; background: #7b5ea733; bottom: -80px; right: -80px; animation-delay: 2s; }
+    .blob-3 { width: 300px; height: 300px; background: #ff6b9d22; top: 40%; left: 50%; animation-delay: 4s; }
+
+    @keyframes drift {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px, -30px) scale(1.08); }
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.25);
+      border-radius: 999px;
+      padding: .35rem 1rem;
+      font-size: .78rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+    .hero-badge i { font-size: .7rem; }
+
+    #hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      max-width: 900px;
+      animation: fadeUp .7s .35s ease both;
+    }
+    #hero h1 .line-accent { color: var(--accent); }
+
+    #hero p {
+      max-width: 520px;
+      margin: 1.8rem auto 2.5rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.7;
+      animation: fadeUp .7s .5s ease both;
+    }
+
+    .hero-cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #050810;
+      padding: .9rem 2.4rem;
+      border-radius: 999px;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      letter-spacing: .03em;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 0 30px rgba(0,229,255,0.3);
+      animation: fadeUp .7s .65s ease both;
+    }
+    .hero-cta:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 50px rgba(0,229,255,0.5);
+    }
+
+    /* hero scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--muted); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      animation: fadeUp .7s .9s ease both;
+    }
+    .scroll-hint i { animation: bounce 1.5s ease-in-out infinite; }
+    @keyframes bounce { 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);} }
+
+    /* ── FEATURES ── */
+    #features {
+      padding: 7rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: .78rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin-bottom: 1rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--muted);
+      max-width: 480px;
+      margin: 0 auto 4rem;
+      line-height: 1.7;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+      transition: transform .3s, border-color .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(0,229,255,0.25);
+      box-shadow: 0 20px 60px rgba(0,229,255,0.08);
+    }
+    .card:hover::before { opacity: 1; }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 1.5rem;
+    }
+    .card:nth-child(1) .card-icon { background: rgba(0,229,255,0.12); color: var(--accent); }
+    .card:nth-child(2) .card-icon { background: rgba(123,94,167,0.15); color: #b89ff0; }
+    .card:nth-child(3) .card-icon { background: rgba(255,107,157,0.12); color: #ff9bc4; }
+    .card:nth-child(4) .card-icon { background: rgba(255,200,70,0.12); color: #ffd166; }
+
+    .card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: .7rem;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5%;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+    .footer-logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.3rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .footer-logo span { color: var(--accent); }
+
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: .88rem;
+      transition: color .25s;
+    }
+    .footer-links a:hover { color: var(--accent); }
+
+    .footer-copy { color: var(--muted); font-size: .82rem; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 680px) {
+      nav { padding: 1rem 5%; }
+      .nav-links { gap: 1.4rem; }
+      .footer-inner { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+    @media (max-width: 480px) {
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="logo">Nexa<span>Flow</span></a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#features">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+
+    <div class="hero-badge"><i class="fas fa-bolt"></i> Powered by innovation</div>
+
+    <h1>Build products<br/><span class="line-accent">the world</span> loves.</h1>
+
+    <p>NexaFlow gives your team the tools, speed, and clarity to ship exceptional digital experiences — fast.</p>
+
+    <a href="#features" class="hero-cta">Get Started &nbsp;→</a>
+
+    <div class="scroll-hint">
+      <span>Scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <p class="section-label">Why NexaFlow</p>
+    <h2 class="section-title">Everything you need to ship.</h2>
+    <p class="section-sub">From idea to launch, our platform gives your team an unfair advantage at every stage.</p>
+
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-rocket"></i></div>
+        <h3>Lightning Fast</h3>
+        <p>Deploy in seconds with our edge-optimised infrastructure. Zero cold starts, global reach, maximum performance.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-shield-halved"></i></div>
+        <h3>Secure by Default</h3>
+        <p>Enterprise-grade security built in from day one. End-to-end encryption, SOC 2 compliant, zero-trust architecture.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+        <h3>Smart Analytics</h3>
+        <p>Real-time insights into every metric that matters. Understand your users deeply and make data-backed decisions.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"><i class="fas fa-puzzle-piece"></i></div>
+        <h3>Plug & Play APIs</h3>
+        <p>100+ integrations with the tools you already love. Connect your stack in minutes with our no-friction API layer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-inner">
+      <a href="#" class="footer-logo">Nexa<span>Flow</span></a>
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">About</a></li>
+        <li><a href="mailto:hello@nexaflow.io">Contact</a></li>
+      </ul>
+      <p class="footer-copy">&copy; 2025 NexaFlow, Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
